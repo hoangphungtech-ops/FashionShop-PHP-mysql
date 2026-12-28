@@ -1,81 +1,34 @@
-# Website bán hàng thời trang
+# FashionShop — E-commerce Website
 
-Bài tập nhóm cuối kỳ môn **Lập trình Web**.
+Đồ án nhóm môn Lập trình Web: website bán hàng thời trang, hỗ trợ danh mục, tìm kiếm và lọc sản phẩm, giỏ hàng, đặt hàng, tài khoản và quản trị sản phẩm.
 
-## Công nghệ sử dụng
+## Công nghệ
+PHP 8.x, MySQL 8.x, mysqli, HTML, CSS, JavaScript.
 
-- PHP
-- MySQL
-- HTML
-- CSS
-- JavaScript
+## Đóng góp cá nhân
+- Phụ trách chính tích hợp hệ thống, cơ sở dữ liệu, cấu hình và triển khai website.
+- Hoàn thiện, sửa lỗi tích hợp chức năng giỏ hàng và đặt hàng; phối hợp với thành viên phụ trách từng chức năng.
+- Hợp nhất các nhánh nhóm, xử lý xung đột và chuẩn bị bản bàn giao.
 
-## Thành viên
+Minh chứng: [tích hợp giỏ hàng/đặt hàng](https://github.com/hoangphungtech-ops/FashionShop-PHP-mysql/commit/158ca3ff29c27f828c8ab43bee75950856459d7c), [bàn giao bản cuối](https://github.com/hoangphungtech-ops/FashionShop-PHP-mysql/commit/920b7e5dcf0c957de5a501541b2d541eee045708).
 
-1. Hoàng Phùng
-2. Uyễn Nghi
-3. Ngân Thuỳ
-4. Hoà Trọng
-5. Nhật Hoàng
-6. Khang Dũng
+## Chạy local
+1. Cài PHP 8.x có extension `mysqli` và MySQL 8.x.
+2. Clone repository.
+3. Import [database/fashion_shop.sql](database/fashion_shop.sql) vào MySQL local. Kiểm tra quyền tạo database `fashion_shop`.
+4. Sao chép [config/database.example.php](config/database.example.php) sang `config/database.php`, cấu hình `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD` theo môi trường riêng.
+5. Từ thư mục gốc, chạy `php -S 127.0.0.1:8000` và mở `http://127.0.0.1:8000/` hoặc triển khai qua Apache/XAMPP.
 
-## Phân công công việc
+Không commit mật khẩu, cấu hình mail local, dữ liệu đơn hàng thật hoặc bản sao lưu.
 
-- **Hoàng Phùng** – Hệ thống / Tổng hợp source / Database
-- **Uyễn Nghi** – Giao diện người dùng
-- **Ngân Thuỳ** – Trang quản trị / CRUD
-- **Hoà Trọng** – Giỏ hàng / Đặt hàng
-- **Nhật Hoàng** – Tài khoản / Phân quyền
-- **Khang Dũng** – Tính năng nâng cao / Testing
+## Checklist kiểm thử
+- Trang danh mục, tìm kiếm và lọc sản phẩm.
+- Thêm, cập nhật, xóa giỏ hàng; đặt hàng với dữ liệu thử nghiệm.
+- Đăng nhập, đăng xuất, phân quyền.
+- Quản trị CRUD sản phẩm/danh mục; kiểm tra lỗi nhập liệu.
+- Kiểm tra tiếng Việt, responsive, luồng tích hợp.
 
-## Yêu cầu môi trường
+Checklist mô tả các ca cần tự chạy, không phải kết quả mới được xác nhận trong lần bảo trì README.
 
-- PHP 8.x
-- MySQL 8.x
-- Extension PHP `mysqli`
-
-## Cài đặt và chạy project
-
-### 1. Clone project
-
-```bash
-git clone https://github.com/hoangphungtech-ops/FashionShop-PHP-mysql.git
-WORK PHỤ LỤC 2 – DEPLOY WEBSITE
-
-Nhóm mình sẽ triển khai website theo hướng Shared Hosting + Domain riêng để có 1 link chung cho cả nhóm kiểm tra và dùng luôn khi demo chính thức.
-
-Chi phí: Domain + Hosting sẽ chia đều 6 thành viên. Phùng sẽ kiểm tra gói phù hợp, báo chi phí cụ thể cho nhóm trước khi mua.
-
-Phân công
-Phùng – Tổng hợp/Deploy: Chuẩn bị Domain + Hosting, export/import Database, tạo Database/User trên Hosting, cấu hình kết nối DB server, upload Group-test, cấu hình HTTPS, cập nhật source và deploy bản cuối.
-Nghi – Frontend User: Kiểm tra/sửa giao diện Trang chủ, danh sách/chi tiết sản phẩm, hình ảnh và responsive trên website online.
-Thuỳ – Admin: Kiểm tra/sửa Admin Dashboard, CRUD sản phẩm/danh mục, Editor, upload và quản lý ảnh trên Hosting.
-Trọng – Cart & Orders: Kiểm tra/sửa thêm/xóa/cập nhật giỏ hàng, checkout, lưu đơn hàng và lịch sử đơn hàng.
-Hoàng – Account: Hoàn thiện phần tài khoản còn thiếu trước, gồm đăng ký, đăng nhập, đăng xuất, profile và phân quyền User/Admin; sau đó kiểm tra trên website online.
-Dũng – Advanced & Testing: Kiểm tra search, filter, pagination; tổng hợp checklist lỗi và kiểm thử toàn hệ thống sau khi deploy.
-Quy trình làm việc
-Mỗi người sửa trên branch cá nhân
-        ↓
-Test local
-        ↓
-Commit + Push branch
-        ↓
-Báo Phùng
-        ↓
-Phùng merge vào Group-test
-        ↓
-Cập nhật website chung
-        ↓
-Cả nhóm test trên 1 domain
-        ↓
-Ai lỗi phần nào → tự sửa branch phần đó
-        ↓
-PASS toàn bộ
-        ↓
-Merge Group-test → main
-        ↓
-Deploy bản chính thức trên cùng domain
-
-Quy định: Không sửa trực tiếp main hoặc Group-test. Mỗi người chịu trách nhiệm sửa đúng phần mình được phân công, push lên branch cá nhân rồi báo Phùng merge để tránh ghi đè code và Merge Conflict.
-
-Mục tiêu cuối: 1 Domain chung → vừa dùng để test tích hợp, vừa dùng làm link demo chính thức khi hoàn thiện.
+## Demo
+[Website demo](https://fashionr7.infinityfreeapp.com/?i=1) — trạng thái hosting cần được xác minh trước khi gửi CV.
